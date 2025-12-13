@@ -517,7 +517,14 @@ export default function SolarSystem({ onPlanetClick }) {
 
       <button onClick={() => setOrbitEnabled((s) => !s)} style={{ position: "absolute", top: "20px", right: "20px", width: "70px", height: "70px", display: "flex", justifyContent: "center", alignItems: "center", borderRadius: "50%", background: "rgba(0,255,100,0.12)", border: "1px solid rgba(0,255,100,0.45)", cursor: "pointer", backdropFilter: "blur(6px)", boxShadow: "0 0 12px rgba(0,255,100,0.7)", zIndex: 95 }}>{orbitEnabled ? <svg width="48" height="48" viewBox="0 0 24 24" fill="#00ff88"><rect x="5" y="4" width="6" height="16" rx="1.4" /><rect x="13" y="4" width="6" height="16" rx="1.4" /></svg> : <svg width="48" height="48" viewBox="0 0 24 24" fill="#00ff88"><polygon points="7,4 20,12 7,20" /></svg>}</button>
 
-      <GeminiChatbot />
+      <GeminiChatbot
+  context={{
+    focusedPlanetName,
+    neoInfo,
+    guideRunning
+  }}
+/>
+
     </>
   );
 }
